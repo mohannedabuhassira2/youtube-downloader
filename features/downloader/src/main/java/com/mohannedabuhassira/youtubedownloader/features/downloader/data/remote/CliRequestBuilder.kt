@@ -7,7 +7,7 @@ import javax.inject.Inject
 internal class YoutubeCliRequestBuilder @Inject constructor() {
     fun buildInfoOptions(): List<Pair<String, String?>> = listOf(
         "--no-playlist" to null,
-        "--extractor-args" to "youtube:player_client=android_vr,mweb,web,ios"
+        "--extractor-args" to "youtube:player-client=default,tv_simply"
     )
 
     fun buildDownloadOptions(
@@ -15,7 +15,7 @@ internal class YoutubeCliRequestBuilder @Inject constructor() {
         outputTemplate: String
     ): List<Pair<String, String?>> = buildList {
         add("-o" to outputTemplate)
-        add("--extractor-args" to "youtube:player_client=android_vr,mweb,web,ios")
+        add("--extractor-args" to "youtube:player-client=default,tv_simply")
         add("--no-playlist" to null)
         add("--no-part" to null)
         add("--downloader" to "aria2c")
@@ -25,7 +25,8 @@ internal class YoutubeCliRequestBuilder @Inject constructor() {
             add("--audio-format" to "mp3")
             add("--audio-quality" to options.audioQuality.kbps.toString())
         } else {
-            val videoFormat = "bestvideo[format_note*='${options.videoQuality.label}']+bestaudio/best"
+            val height = options.videoQuality.label.filter { it.isDigit() }
+            val videoFormat = "bestvideo[format_note*='${options.videoQuality.label}']+bestaudio/bestvideo[height<=$height]+bestaudio/best"
             add("-S" to "res,ext:mp4:m4a")
             add("-f" to videoFormat)
             add("--merge-output-format" to "mp4")
