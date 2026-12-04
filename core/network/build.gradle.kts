@@ -15,7 +15,8 @@ android {
         consumerProguardFiles("consumer-rules.pro")
         
         ndk {
-            abiFilters.addAll(listOf("armeabi-v7a", "arm64-v8a", "x86", "x86_64"))
+            abiFilters.clear()
+            abiFilters.addAll(listOf("arm64-v8a", "armeabi-v7a"))
         }
     }
 
@@ -38,7 +39,7 @@ dependencies {
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
 
-    api(libs.youtubedl.boom)
+    api(libs.youtubedl.boom.lite)
     api(libs.youtubedl.boom.commons)
     implementation(libs.androidx.core.ktx)
 }

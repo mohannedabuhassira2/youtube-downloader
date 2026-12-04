@@ -10,7 +10,7 @@ activityCompose = "1.13.0"
 kotlin = "2.4.0"
 kotlinxSerializationJson = "1.11.0"
 composeBom = "2026.06.01"
-youtubedlBoom = "1.0.24"
+youtubedlBoomLite = "1.0.24"
 youtubedlBoomCommons = "1.3"
 room = "2.8.4"
 hilt = "2.60.1"
@@ -24,7 +24,7 @@ uiTextGoogleFonts = "1.11.4"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
-youtubedl-boom = { group = "io.github.farimarwat", name = "youtubedl-boom", version.ref = "youtubedlBoom" }
+youtubedl-boom-lite = { group = "io.github.farimarwat", name = "youtubedl-boom-lite", version.ref = "youtubedlBoomLite" }
 youtubedl-boom-commons = { group = "io.github.farimarwat", name = "youtubedl-boom-commons", version.ref = "youtubedlBoomCommons" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }

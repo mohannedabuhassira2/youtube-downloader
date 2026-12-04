@@ -19,8 +19,8 @@ android {
 
 dependencies {
     implementation(platform(libs.androidx.compose.bom))
-    implementation(libs.androidx.compose.ui.test.junit4)
-    implementation(libs.androidx.compose.ui.test.manifest)
-    implementation(libs.androidx.espresso.core)
-    implementation(libs.androidx.junit)
+    testImplementation(libs.androidx.compose.ui.test.junit4)
+    testImplementation(libs.androidx.compose.ui.test.manifest)
+    testImplementation(libs.androidx.espresso.core)
+    testImplementation(libs.androidx.junit)
 }

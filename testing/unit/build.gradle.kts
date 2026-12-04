@@ -17,6 +17,6 @@ android {
 }
 
 dependencies {
-    implementation(libs.junit)
-    implementation(libs.androidx.core.ktx)
+    testImplementation(libs.junit)
+    testImplementation(libs.androidx.core.ktx)
 }
