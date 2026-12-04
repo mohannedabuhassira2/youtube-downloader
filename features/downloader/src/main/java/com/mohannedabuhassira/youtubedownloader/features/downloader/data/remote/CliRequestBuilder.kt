@@ -30,7 +30,6 @@ internal class YoutubeCliRequestBuilder @Inject constructor() {
             add("-S" to "res,ext:mp4:m4a")
             add("-f" to videoFormat)
             add("--merge-output-format" to "mp4")
-            add("--recode-video" to "mp4")
         }
     }
 }

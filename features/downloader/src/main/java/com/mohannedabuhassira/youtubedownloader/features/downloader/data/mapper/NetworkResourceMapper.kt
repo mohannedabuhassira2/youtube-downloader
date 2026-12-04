@@ -29,13 +29,39 @@ private fun mapVideoQualities(
     bestAudioSize: Long
 ): List<VideoQualityInfo> {
     return VideoQuality.entries.mapNotNull { quality ->
-        val format = formats.find { it.formatNote?.contains(quality.label) == true }
+        val candidates = formats.filter { format ->
+            format.vcodec != "none" && format.formatNote?.contains(quality.label) == true
+        }
 
-        format?.let {
+        val bestFormat = selectBestVideoFormat(candidates)
+
+        bestFormat?.let {
             val totalSize = it.fileSize + bestAudioSize
             VideoQualityInfo(quality, totalSize.takeIf { size -> size > 0L })
         }
     }
+}
+
+private fun selectBestVideoFormat(
+    candidates: List<NetworkFormatResource>
+): NetworkFormatResource? {
+    return candidates.maxWithOrNull(
+        compareBy<NetworkFormatResource> { format ->
+            // Prefer mp4 extension matching `-S ext:mp4`
+            if (format.ext.equals("mp4", ignoreCase = true)) 1 else 0
+        }.thenBy { format ->
+            // Match YT-DLP codec priority (AV1 > VP9 > AVC1)
+            val vcodec = format.vcodec?.lowercase() ?: ""
+            when {
+                vcodec.startsWith("av01") || vcodec.startsWith("av1") -> 3
+                vcodec.startsWith("vp09") || vcodec.startsWith("vp9") -> 2
+                vcodec.startsWith("avc1") || vcodec.startsWith("h264") -> 1
+                else -> 0
+            }
+        }.thenBy { format ->
+            format.fileSize
+        }
+    )
 }
 
 private fun mapAudioQualities(durationSeconds: Int): List<AudioQualityInfo> {
