@@ -10,8 +10,9 @@ enum class VideoQuality(val label: String) {
     P480("480p"),
     P720("720p"),
     P1080("1080p"),
-    P1440("1440p"),
-    P2160("2160p")
+    P1440("2K HQ"),
+    P2160("4K HD"),
+    P4320("8K UHD")
 }
 
 @Serializable
