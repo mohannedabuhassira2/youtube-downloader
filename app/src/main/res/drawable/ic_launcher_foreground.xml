@@ -4,12 +4,6 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
 
-    <!-- Subtle inner circular badge -->
-    <path
-        android:fillColor="#26FFFFFF"
-        android:pathData="M54,28A26,26 0 1,1 54,80A26,26 0 1,1 54,28Z" />
-
-    <!-- Bold centered download arrow & tray (within 66dp safe zone) -->
     <path
         android:fillColor="#FFFFFF"
         android:pathData="M54,37c1.66,0 3,1.34 3,3v14.17l4.88,-4.88c1.17,-1.17 3.07,-1.17 4.24,0c1.17,1.17 1.17,3.07 0,4.24l-10,10c-1.17,1.17 -3.07,1.17 -4.24,0l-10,-10c-1.17,-1.17 -1.17,-3.07 0,-4.24c1.17,-1.17 3.07,-1.17 4.24,0L51,54.17V40C51,38.34 52.34,37 54,37zM40,68h28c1.66,0 3,1.34 3,3s-1.34,3 -3,3H40c-1.66,0 -3,-1.34 -3,-3S38.34,68 40,68z" />
