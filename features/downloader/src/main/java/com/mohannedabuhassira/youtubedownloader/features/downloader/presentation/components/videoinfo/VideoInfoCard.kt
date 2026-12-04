@@ -28,11 +28,9 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.rounded.Clear
-import androidx.compose.material.icons.rounded.Download
-import androidx.compose.material.icons.rounded.Movie
-import androidx.compose.material.icons.rounded.MusicNote
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Clear
+import com.mohannedabuhassira.youtubedownloader.core.designsystem.icon.AppIcons
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -229,7 +227,7 @@ private fun VideoCardHeader(
 
         if (!downloadedFilePath.isNullOrBlank()) {
             HeaderIconButton(
-                icon = Icons.AutoMirrored.Rounded.ArrowBack,
+                icon = Icons.AutoMirrored.Filled.ArrowBack,
                 contentDescription = stringResource(R.string.back_to_selection_content_desc),
                 onClick = onResetDownload,
                 modifier = Modifier.align(Alignment.TopStart)
@@ -237,7 +235,7 @@ private fun VideoCardHeader(
         }
 
         HeaderIconButton(
-            icon = Icons.Rounded.Clear,
+            icon = Icons.Default.Clear,
             contentDescription = stringResource(R.string.clear_content_desc),
             onClick = onClearClick,
             modifier = Modifier.align(Alignment.TopEnd)
@@ -411,9 +409,9 @@ private fun VideoCardFooter(
                 else -> stringResource(R.string.download_button)
             },
             icon = when (selectedDownloadType) {
-                DownloadType.VIDEO -> Icons.Rounded.Movie
-                DownloadType.AUDIO -> Icons.Rounded.MusicNote
-                else -> Icons.Rounded.Download
+                DownloadType.VIDEO -> AppIcons.Movie
+                DownloadType.AUDIO -> AppIcons.MusicNote
+                else -> AppIcons.Download
             },
             onClick = onDownloadClick,
             enabled = selectedDownloadType != null,

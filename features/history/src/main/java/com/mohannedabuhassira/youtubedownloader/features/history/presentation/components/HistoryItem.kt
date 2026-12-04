@@ -5,7 +5,9 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.*
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -13,6 +15,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -20,6 +23,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.mohannedabuhassira.youtubedownloader.core.common.util.formatSize
+import com.mohannedabuhassira.youtubedownloader.core.designsystem.icon.AppIcons
 import com.mohannedabuhassira.youtubedownloader.core.designsystem.theme.YoutubeDownloaderTheme
 import com.mohannedabuhassira.youtubedownloader.features.history.R
 import com.mohannedabuhassira.youtubedownloader.features.history.domain.model.*
@@ -82,9 +86,9 @@ private fun HistoryItemThumbnail(
     modifier: Modifier = Modifier
 ) {
     val icon = if (type == DownloadFileType.AUDIO) {
-        Icons.Rounded.MusicNote
+        AppIcons.MusicNote
     } else {
-        Icons.Rounded.Movie
+        AppIcons.Movie
     }
 
     Box(
@@ -103,7 +107,7 @@ private fun HistoryItemThumbnail(
 
         if (thumbnail == null) {
             Icon(
-                imageVector = icon,
+                painter = painterResource(icon),
                 contentDescription = null,
                 modifier = Modifier.size(32.dp),
                 tint = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.5f)
@@ -119,7 +123,7 @@ private fun HistoryItemThumbnail(
             shape = CircleShape
         ) {
             Icon(
-                imageVector = icon,
+                painter = painterResource(icon),
                 contentDescription = null,
                 modifier = Modifier
                     .padding(3.dp)
@@ -215,7 +219,7 @@ private fun HistoryItemActions(
                 modifier = Modifier.size(32.dp)
             ) {
                 Icon(
-                    imageVector = Icons.Rounded.PlayArrow,
+                    imageVector = Icons.Default.PlayArrow,
                     contentDescription = stringResource(R.string.play_content_desc),
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(20.dp)
@@ -226,7 +230,7 @@ private fun HistoryItemActions(
                 modifier = Modifier.size(32.dp)
             ) {
                 Icon(
-                    imageVector = Icons.Rounded.Share,
+                    imageVector = Icons.Default.Share,
                     contentDescription = stringResource(R.string.share_content_desc),
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(20.dp)
@@ -239,7 +243,7 @@ private fun HistoryItemActions(
             modifier = Modifier.size(32.dp)
         ) {
             Icon(
-                imageVector = Icons.Rounded.Delete,
+                imageVector = Icons.Default.Delete,
                 contentDescription = stringResource(R.string.delete_content_desc),
                 tint = MaterialTheme.colorScheme.error,
                 modifier = Modifier.size(20.dp)

@@ -15,9 +15,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Clear
-import androidx.compose.material.icons.rounded.ContentPaste
-import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.filled.Clear
+import androidx.compose.material.icons.filled.Search
+import com.mohannedabuhassira.youtubedownloader.core.designsystem.icon.AppIcons
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -34,6 +34,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -80,7 +81,7 @@ internal fun UrlInputCard(
                                 onClick = { onUrlChange("") }
                             ) {
                                 Icon(
-                                    imageVector = Icons.Rounded.Clear,
+                                    imageVector = Icons.Default.Clear,
                                     contentDescription = stringResource(R.string.clear_content_desc)
                                 )
                             }
@@ -91,7 +92,7 @@ internal fun UrlInputCard(
                             }
                         ) {
                             Icon(
-                                imageVector = Icons.Rounded.ContentPaste,
+                                painter = painterResource(AppIcons.ContentPaste),
                                 contentDescription = stringResource(R.string.paste_content_desc)
                             )
                         }
@@ -137,7 +138,7 @@ internal fun UrlInputCard(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Icon(
-                                imageVector = Icons.Rounded.Search,
+                                imageVector = Icons.Default.Search,
                                 contentDescription = null
                             )
                             Spacer(

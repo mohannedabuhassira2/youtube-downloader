@@ -51,5 +51,4 @@ dependencies {
     
     implementation(libs.coil.compose)
     implementation(libs.coil.video)
-    implementation(libs.androidx.material.icons.extended)
 }

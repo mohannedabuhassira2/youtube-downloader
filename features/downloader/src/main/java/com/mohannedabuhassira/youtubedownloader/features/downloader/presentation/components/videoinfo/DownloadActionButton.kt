@@ -1,13 +1,13 @@
 package com.mohannedabuhassira.youtubedownloader.features.downloader.presentation.components.videoinfo
 
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Download
+import com.mohannedabuhassira.youtubedownloader.core.designsystem.icon.AppIcons
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -16,7 +16,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -26,7 +26,7 @@ import com.mohannedabuhassira.youtubedownloader.features.downloader.R
 @Composable
 internal fun DownloadActionButton(
     text: String,
-    icon: ImageVector,
+    @DrawableRes icon: Int,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
@@ -47,7 +47,7 @@ internal fun DownloadActionButton(
         elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp)
     ) {
         Icon(
-            imageVector = icon,
+            painter = painterResource(icon),
             contentDescription = null,
             modifier = Modifier.size(20.dp)
         )
@@ -62,7 +62,7 @@ private fun DownloadActionButtonPreview() {
     YoutubeDownloaderTheme {
         DownloadActionButton(
             text = stringResource(R.string.download_video_button),
-            icon = Icons.Rounded.Download,
+            icon = AppIcons.Download,
             onClick = {},
             modifier = Modifier.padding(16.dp)
         )
@@ -75,7 +75,7 @@ private fun DownloadActionButtonDisabledPreview() {
     YoutubeDownloaderTheme {
         DownloadActionButton(
             text = stringResource(R.string.download_video_button),
-            icon = Icons.Rounded.Download,
+            icon = AppIcons.Download,
             onClick = {},
             enabled = false,
             modifier = Modifier.padding(16.dp)
