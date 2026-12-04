@@ -3,16 +3,21 @@ package com.mohannedabuhassira.youtubedownloader.features.downloader.domain.mode
 import kotlinx.serialization.Serializable
 
 @Serializable
-enum class VideoQuality(val label: String) {
-    P144("144p"),
-    P240("240p"),
-    P360("360p"),
-    P480("480p"),
-    P720("720p"),
-    P1080("1080p"),
-    P1440("2K HQ"),
-    P2160("4K HD"),
-    P4320("8K UHD")
+enum class VideoQuality(
+    val label: String,
+    val height: Int
+) {
+    P144("144p", 144),
+    P240("240p", 240),
+    P360("360p", 360),
+    P480("480p", 480),
+    P720("720p", 720),
+    P1080("1080p", 1080),
+    P1440("2K HQ", 1440),
+    P2160("4K HD", 2160),
+    P4320("8K UHD", 4320);
+
+    val formatNoteQuery: String get() = "${height}p"
 }
 
 @Serializable

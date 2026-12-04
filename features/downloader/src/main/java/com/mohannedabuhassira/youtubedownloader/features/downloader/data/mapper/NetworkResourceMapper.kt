@@ -30,7 +30,7 @@ private fun mapVideoQualities(
 ): List<VideoQualityInfo> {
     return VideoQuality.entries.mapNotNull { quality ->
         val candidates = formats.filter { format ->
-            format.vcodec != "none" && format.formatNote?.contains(quality.label) == true
+            format.vcodec != "none" && format.formatNote?.contains(quality.formatNoteQuery) == true
         }
 
         val bestFormat = selectBestVideoFormat(candidates)

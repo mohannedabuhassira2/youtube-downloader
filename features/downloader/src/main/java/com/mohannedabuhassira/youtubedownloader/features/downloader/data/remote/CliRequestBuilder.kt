@@ -25,8 +25,9 @@ internal class YoutubeCliRequestBuilder @Inject constructor() {
             add("--audio-format" to "mp3")
             add("--audio-quality" to options.audioQuality.kbps.toString())
         } else {
-            val height = options.videoQuality.label.filter { it.isDigit() }
-            val videoFormat = "bestvideo[format_note*='${options.videoQuality.label}']+bestaudio/bestvideo[height<=$height]+bestaudio/best"
+            val height = options.videoQuality.height
+            val query = options.videoQuality.formatNoteQuery
+            val videoFormat = "bestvideo[format_note*='$query']+bestaudio/bestvideo[height<=$height]+bestaudio/best"
             add("-S" to "res,ext:mp4:m4a")
             add("-f" to videoFormat)
             add("--merge-output-format" to "mp4")
