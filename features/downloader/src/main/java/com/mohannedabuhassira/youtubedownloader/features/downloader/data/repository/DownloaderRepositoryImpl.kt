@@ -60,8 +60,10 @@ internal class DownloaderRepositoryImpl @Inject constructor(
         }
         
         val extension = if (options.type == DownloadType.AUDIO) "mp3" else "mp4"
-        val baseTitle = "${options.title ?: "Unknown"} [$qualityLabel]"
-        
+        val rawTitle = options.title ?: "Unknown"
+        val sanitizedTitle = rawTitle.sanitizeFileName()
+        val baseTitle = "$sanitizedTitle [$qualityLabel]"
+
         val uniqueTitle = getUniqueFileName(
             directory = downloadDirectory,
             baseName = baseTitle,
@@ -138,6 +140,10 @@ internal class DownloaderRepositoryImpl @Inject constructor(
         } catch (e: Exception) {
             e.printStackTrace()
         }
+    }
+
+    private fun String.sanitizeFileName(): String {
+        return replace(Regex("[\\\\/:*?\"<>|]"), "_").trim()
     }
 
     private fun getUniqueFileName(
